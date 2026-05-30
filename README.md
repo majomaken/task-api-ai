@@ -17,12 +17,11 @@ git status        # limpio — listo para la demo
 
 ## Endpoints actuales
 
-| Método | Ruta      | Archivo                 | Descripción                          |
-| ------ | --------- | ----------------------- | ------------------------------------ |
-| GET    | `/tasks`  | `app/tasks/route.ts`    | Lista todas las tareas               |
-| POST   | `/tasks`  | `app/tasks/route.ts`    | Crea una tarea — body `{ "title" }`  |
-
-> **Falta `DELETE /tasks/:id`** — esa es la ruta que vas a implementar en plan mode durante la clase. En Next.js va en un archivo nuevo: `app/tasks/[id]/route.ts`, más el método `remove(id)` en `TaskStore`.
+| Método | Ruta         | Archivo                   | Descripción                              |
+| ------ | ------------ | ------------------------- | ---------------------------------------- |
+| GET    | `/tasks`     | `app/tasks/route.ts`      | Lista todas las tareas                   |
+| POST   | `/tasks`     | `app/tasks/route.ts`      | Crea una tarea — body `{ "title" }`      |
+| DELETE | `/tasks/:id` | `app/tasks/[id]/route.ts` | Borra una tarea — `204` si existía, `404` si no |
 
 ## Estructura
 
@@ -33,9 +32,10 @@ task-api/
 │   ├── layout.tsx     # layout raíz mínimo
 │   ├── page.tsx       # lista los endpoints
 │   └── tasks/
-│       └── route.ts   # GET /tasks, POST /tasks   (sin DELETE todavía)
+│       ├── route.ts        # GET /tasks, POST /tasks
+│       └── [id]/route.ts   # DELETE /tasks/:id
 ├── lib/
-│   └── tasks.ts       # TaskStore: list / add / get  (sin remove todavía) + store
+│   └── tasks.ts       # TaskStore: list / add / get / remove + store
 └── tests/
-    └── tasks.test.ts  # 4 tests del TaskStore
+    └── tasks.test.ts  # tests del TaskStore
 ```

@@ -7,8 +7,7 @@ export interface Task {
 /**
  * Almacén de tareas en memoria.
  *
- * Hoy soporta: listar, crear y obtener por id.
- * NO soporta borrar todavía — eso es lo que vas a agregar en plan mode.
+ * Soporta: listar, crear, obtener por id y borrar por id.
  */
 export class TaskStore {
   private tasks: Task[] = [];
@@ -30,6 +29,12 @@ export class TaskStore {
 
   get(id: number): Task | undefined {
     return this.tasks.find((t) => t.id === id);
+  }
+
+  remove(id: number): boolean {
+    const before = this.tasks.length;
+    this.tasks = this.tasks.filter((t) => t.id !== id);
+    return this.tasks.length < before;
   }
 }
 

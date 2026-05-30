@@ -7,8 +7,7 @@ import { store } from "@/lib/tasks";
  *   GET  /tasks   → lista todas las tareas
  *   POST /tasks   → crea una tarea  { "title": "..." }
  *
- * Falta: DELETE /tasks/:id  (lo agregás en la demo de plan mode,
- * en un archivo nuevo: app/tasks/[id]/route.ts).
+ * DELETE /tasks/:id vive en app/tasks/[id]/route.ts.
  */
 export async function GET() {
   return NextResponse.json(store.list());
