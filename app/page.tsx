@@ -11,10 +11,10 @@ export default function Home() {
         <li>
           <code>POST /tasks</code> — crea una tarea (body <code>{`{ "title": "..." }`}</code>)
         </li>
+        <li>
+          <code>DELETE /tasks/:id</code> — borra una tarea (204 si existía, 404 si no)
+        </li>
       </ul>
-      <p>
-        Falta <code>DELETE /tasks/:id</code> — eso se agrega en la demo de plan mode.
-      </p>
     </main>
   );
 }
