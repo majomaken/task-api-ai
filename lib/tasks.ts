@@ -28,13 +28,22 @@ export class TaskStore {
   }
 
   get(id: number): Task | undefined {
-    return this.tasks.find((t) => t.id === id);
+    const i = this.indexOf(id);
+    return i === -1 ? undefined : this.tasks[i];
   }
 
   remove(id: number): boolean {
-    const before = this.tasks.length;
-    this.tasks = this.tasks.filter((t) => t.id !== id);
-    return this.tasks.length < before;
+    const i = this.indexOf(id);
+    if (i === -1) {
+      return false;
+    }
+    this.tasks.splice(i, 1);
+    return true;
+  }
+
+  // Único lugar que define "ubicar una tarea por id".
+  private indexOf(id: number): number {
+    return this.tasks.findIndex((t) => t.id === id);
   }
 }
 
