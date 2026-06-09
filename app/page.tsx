@@ -14,6 +14,9 @@ export default function Home() {
         <li>
           <code>DELETE /tasks/:id</code> — borra una tarea (204 si existía, 404 si no)
         </li>
+        <li>
+          <code>GET /reports/top-customers</code> — top 5 de clientes por gasto (órdenes pagadas)
+        </li>
       </ul>
     </main>
   );
