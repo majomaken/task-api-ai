@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://app:app@localhost:5432/tienda"
+      ],
+      "env": {}
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/majomaken/dev/companies/bios/bios-deck-generator-content/content/courses/ia-para-software/s4.2-claude-code-intermedio/exercises/starter/task-api"
+      ],
+      "env": {}
+    }
+  }
+}
